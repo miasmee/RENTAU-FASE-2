@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contrato Digital - RENTAU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Poppins", sans-serif;
+        }
+
+        .bg-rentau-navy {
+            background-color: #002d5b;
+        }
+
+        .text-rentau-navy {
+            color: #002d5b;
+        }
+
+        .bg-rentau-gold {
+            background-color: #ffb800;
+        }
+
+        .text-rentau-gold {
+            color: #ffb800;
+        }
+
+        .paper {
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            min-height: 27cm;
+            padding: 2cm;
+            position: relative;
+        }
+
+        .contract-text {
+            line-height: 1.7;
+            color: #334155;
+            font-size: 0.9rem;
+            text-align: justify;
+        }
+
+        .clause-title {
+            font-weight: 700;
+            color: #002d5b;
+            display: block;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .highlight-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #ffb800;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+
+            .paper {
+                box-shadow: none;
+                padding: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+    <header class="p-4 md:p-6 bg-white border-b border-slate-100 no-print">
+        <div class="max-w-7xl mx-auto flex justify-between items-center w-full">
+            <div class="flex items-center gap-4">
+                <button onclick="window.history.back()"
+                    class="text-rentau-navy hover:text-rentau-gold transition-colors">
+                    <i class="fa-solid fa-arrow-left text-xl"></i>
+                </button>
+                <h1 class="text-xl md:text-2xl font-bold text-rentau-navy tracking-tight">
+                    Contrato <span class="text-rentau-gold">Digital</span>
+                </h1>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden md:block">
+                    <p id="nombre-usuario-header" class="text-rentau-navy font-bold text-sm leading-tight">
+                        Cargando...
+                    </p>
+                    <p id="depto-usuario-header" class="text-slate-400 text-[11px] italic">
+                        Identificando...
+                    </p>
+                </div>
+
+                <div
+                    class="w-10 h-10 rounded-full bg-rentau-navy flex items-center justify-center text-white font-bold text-sm shadow-md border-2 border-white">
+                    <span id="avatar-text">--</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto p-4 md:p-10 flex flex-col lg:flex-row gap-8">
+        <aside class="lg:w-1/4 space-y-4 no-print">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 sticky top-10">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Documento
+                        Validado</span>
+                </div>
+
+                <button onclick="window.print()"
+                    class="w-full flex items-center justify-center gap-3 p-4 bg-rentau-navy text-white rounded-2xl hover:bg-rentau-gold hover:text-rentau-navy transition-all font-bold text-xs uppercase tracking-widest mb-4">
+                    <i class="fa-solid fa-download"></i> Guardar PDF
+                </button>
+
+                <div class="p-4 bg-amber-50 rounded-2xl border border-amber-100">
+                    <p class="text-[10px] text-amber-700 font-bold uppercase mb-2">
+                        Recordatorio de Pago
+                    </p>
+                    <p class="text-xs text-amber-800 leading-snug">
+                        Su ciclo de facturación vence el día <strong>14</strong> de cada
+                        mes.
+                    </p>
+                </div>
+            </div>
+        </aside>
+
+        <article class="lg:w-3/4 paper rounded-xl border border-slate-200">
+            <div class="contract-text">
+                <div class="flex justify-between items-center mb-10 border-b pb-8">
+                    <div class="text-rentau-navy font-black text-2xl tracking-tighter">
+                        RENTU<span class="text-rentau-gold">AU</span>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">
+                            Fecha de Emisión
+                        </p>
+                        <p class="text-sm font-bold text-rentau-navy">
+                            14 de Abril, 2026
+                        </p>
+                    </div>
+                </div>
+
+                <p class="mb-6">
+                    El presente documento establece los términos y condiciones digitales
+                    que rigen la relación entre la administración de
+                    <strong>RENTAU</strong> (El Arrendador) y el usuario
+                    <strong>ALEXANDRA SÁNCHEZ</strong> (El Arrendatario), respecto al
+                    uso de la <strong>Habitación 008</strong>.
+                </p>
+
+                <span class="clause-title">Primera: Ciclo de Facturación</span>
+                <p>
+                    Las partes acuerdan que la fecha límite de pago mensual será
+                    determinada estrictamente por la
+                    <strong>fecha de firma del contrato</strong>. Al haberse formalizado
+                    este documento el día 14, el Arrendatario deberá cubrir sus cuotas a
+                    más tardar el día <strong>14 de cada mes</strong> natural.
+                </p>
+
+                <span class="clause-title">Segunda: Programa de Lealtad y Descuentos</span>
+                <p>
+                    Se otorga un beneficio del 10% de descuento sobre el monto de renta
+                    base tras acumular una racha de 5 pagos realizados de manera puntual
+                    (en o antes de la fecha límite).
+                </p>
+                <div class="highlight-box">
+                    <strong>Nota Importante:</strong> Una vez aplicado el descuento del
+                    10% en el mes correspondiente, el contador de meses de puntualidad
+                    se <strong>reiniciará automáticamente a cero</strong>, iniciando un
+                    nuevo ciclo para la obtención del siguiente beneficio.
+                </div>
+
+                <span class="clause-title">Tercera: Gestión de Servicios Eléctricos</span>
+                <p>
+                    El pago por consumo de electricidad es independiente a la renta. El
+                    registro del consumo se realizará de forma
+                    <strong>manual por el administrador</strong> de la residencia
+                    mediante la lectura de medidores. Dicho monto será cargado al perfil
+                    digital del usuario para su liquidación inmediata. Este concepto no
+                    es sujeto a los descuentos por puntualidad mencionados en la
+                    cláusula segunda.
+                </p>
+
+                <span class="clause-title">Cuarta: Vigencia y Rescisión</span>
+                <p>
+                    El presente acuerdo tiene una vigencia semestral. El incumplimiento
+                    en el pago de dos periodos consecutivos facultará al Arrendador para
+                    la suspensión de servicios y recuperación del espacio habitacional.
+                </p>
+
+                <div class="mt-24 pt-10 border-t-2 border-dashed border-slate-100 flex flex-col items-center">
+                    <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-fingerprint text-rentau-navy text-2xl opacity-20"></i>
+                    </div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-1">
+                        Aceptación Digital Verificada
+                    </p>
+                    <p class="text-[9px] text-slate-300 text-center max-w-xs">
+                        Este contrato ha sido aceptado mediante confirmación de
+                        credenciales en el portal RENTAU. No requiere firma autógrafa para
+                        su validez legal interna.
+                    </p>
+                    <div class="mt-6 p-2 bg-slate-50 rounded-lg">
+                        <p class="text-[8px] font-mono text-slate-400">
+                            HASH_AUTH: 88f29c12-2026-rentau-008-as
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="p-8 text-center text-slate-300 text-[10px] tracking-widest uppercase font-medium mt-auto no-print">
+        &copy; 2026 RENTAU - Zacatepec, Morelos.
+    </footer>
+
+    <script src="js/session-handler.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RENTAU - Registro de Inquilino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .text-rentau-navy {
+            color: #002D5B;
+        }
+
+        .bg-rentau-navy {
+            background-color: #002D5B;
+        }
+
+        .text-rentau-gold {
+            color: #FFB800;
+        }
+
+        .bg-rentau-gold {
+            background-color: #FFB800;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            outline: none;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .form-input:focus {
+            border-color: #FFB800;
+            box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.1);
+        }
+
+        .no-caps {
+            text-transform: none !important;
+        }
+
+        label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 0.4rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .back-arrow-static {
+            color: #002D5B;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .pass-wrapper {
+            position: relative;
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            cursor: pointer;
+        }
+
+        #delete-modal.active,
+        #success-modal.active {
+            display: flex !important;
+        }
+
+        #delete-modal.active .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <header class="p-4 md:p-6 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto flex justify-between items-center w-full">
+            <div class="flex items-center">
+                <a href="inicioadmin.html" class="back-arrow-static flex items-center">
+                    <i class="fa-solid fa-arrow-left text-xl"></i>
+                    <span class="ml-6 text-xl font-bold tracking-tight text-rentau-navy">
+                        Registro de <span class="text-rentau-gold">Inquilinos</span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden md:block">
+                    <p id="nombre-usuario-header" class="text-rentau-navy font-bold text-sm leading-tight">Cargando...
+                    </p>
+                    <p id="depto-usuario-header" class="text-slate-400 text-[11px] italic">Identificando...</p>
+                </div>
+
+                <div
+                    class="w-10 h-10 rounded-full bg-rentau-navy flex items-center justify-center text-white font-bold text-sm shadow-md border-2 border-white">
+                    <span id="avatar-text">--</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-6 lg:py-10">
+        <div class="max-w-6xl w-full bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3">
+
+                <div class="bg-rentau-navy p-10 text-white flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-64 h-64 bg-white/5 rounded-full"></div>
+
+                    <div class="relative z-10">
+                        <div
+                            class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center text-3xl mb-6 text-rentau-gold">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <h2 id="formulario-titulo" class="text-2xl font-bold mb-4">Alta de Residentes</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                            Complete los campos para registrar al nuevo residente. El sistema vincula automáticamente el
+                            departamento con el perfil de usuario.
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-rentau-gold text-rentau-navy flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-user-check text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider">Validación de Datos</p>
+                                    <p class="text-[11px] text-slate-400">Nombres en mayúsculas y teléfono restringido a
+                                        números.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-rentau-gold text-rentau-navy flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-bolt-lightning text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider">Puntualidad</p>
+                                    <p class="text-[11px] text-slate-400">Se inicia la racha de pagos para beneficios
+                                        futuros.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-rentau-gold text-rentau-navy flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider">PIN de Seguridad</p>
+                                    <p class="text-[11px] text-slate-400">Código de 4 dígitos para recuperación de
+                                        cuenta.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 p-8 md:p-12">
+                    <form id="registro-form" class="space-y-6">
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 border-b pb-2">
+                                Información Personal</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label>Primer Nombre *</label>
+                                    <input type="text" id="p-nombre" name="primerNombre" required class="form-input">
+                                </div>
+                                <div>
+                                    <label>Segundo Nombre</label>
+                                    <input type="text" id="s-nombre" name="segundoNombre" class="form-input">
+                                </div>
+                                <div>
+                                    <label>Apellido Paterno *</label>
+                                    <input type="text" id="a-paterno" name="apellidoPaterno" required
+                                        class="form-input">
+                                </div>
+                                <div>
+                                    <label>Apellido Materno</label>
+                                    <input type="text" id="a-materno" name="apellidoMaterno" class="form-input">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 border-b pb-2">
+                                Acceso y Seguridad</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label>Correo Electrónico *</label>
+                                    <input type="email" id="correo" required class="form-input no-caps">
+                                </div>
+                                <div>
+                                    <label>Contraseña Temporal *</label>
+                                    <input type="password" id="passInput" required class="form-input no-caps">
+                                </div>
+                                <div>
+                                    <label>PIN Recuperación (4 Dígitos) *</label>
+                                    <input type="text" id="pin" maxlength="4" required
+                                        class="form-input no-caps text-center tracking-[0.5em]">
+                                </div>
+                                <div>
+                                    <label>Número Celular *</label>
+                                    <input type="tel" id="tel" maxlength="10" required class="form-input no-caps">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 border-b pb-2">
+                                Asignación</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label>Fecha Inicio *</label>
+                                    <input type="date" id="fecha-ingreso" required class="form-input no-caps">
+                                </div>
+                                <div>
+                                    <label>Departamento Asignado *</label>
+                                    <select id="depto-select" required class="form-input no-caps">
+                                        <option value="" disabled selected>Cargando departamentos...</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="btn-finalizar" type="submit"
+                            class="w-full bg-rentau-navy text-white font-bold py-4 rounded-xl hover:bg-rentau-gold transition-all">
+                            FINALIZAR REGISTRO
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="p-8 text-center text-slate-400 text-[10px] tracking-widest uppercase font-medium">
+        © 2026 RENTAU S.A. - Gestión Residencial Administrativa
+    </footer>
+
+    <div id="success-modal"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 shadow-2xl text-center">
+            <div
+                class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-check text-2xl"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-bold text-rentau-navy mb-2">¡Operación Exitosa!</h3>
+            <p id="modal-message" class="text-slate-500 text-sm mb-6">Los datos se han guardado correctamente.</p>
+
+            <button id="btn-aceptar-modal"
+                class="w-full py-3 rounded-xl bg-rentau-navy text-white font-semibold hover:bg-navy-700 shadow-lg transition-all">
+                ACEPTAR
+            </button>
+        </div>
+    </div>
+    <script src="../js/session-handler.js"></script>
+
+
+    <script src="../js/registro.js"></script>
+
+</body>
+
+</html>

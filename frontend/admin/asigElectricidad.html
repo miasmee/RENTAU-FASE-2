@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RENTAU - Consumo Eléctrico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .text-rentau-navy {
+            color: #002D5B;
+        }
+
+        .bg-rentau-navy {
+            background-color: #002D5B;
+        }
+
+        .text-rentau-gold {
+            color: #FFB800;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            outline: none;
+            transition: all 0.2s;
+            background-color: #fff;
+            font-size: 0.9rem;
+        }
+
+        .form-input:focus {
+            border-color: #002D5B;
+            box-shadow: 0 0 0 3px rgba(0, 45, 91, 0.05);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 45, 91, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <div id="action-modal" class="modal-overlay">
+        <div class="bg-white rounded-[2.5rem] p-8 max-w-sm w-full mx-4 shadow-2xl text-center border border-slate-100">
+            <div id="modal-icon-container"
+                class="w-16 h-16 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                <i id="modal-icon" class="fa-solid"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-bold text-rentau-navy mb-2"></h3>
+            <p id="modal-desc" class="text-slate-500 text-sm mb-6"></p>
+            <div class="flex gap-3">
+                <button onclick="closeModal()"
+                    class="flex-1 py-3 text-slate-400 font-bold uppercase text-[10px] tracking-widest hover:bg-slate-50 rounded-xl transition-colors">Cancelar</button>
+                <button id="modal-confirm-btn"
+                    class="flex-1 text-white py-3 rounded-xl font-bold uppercase text-[10px] tracking-widest shadow-lg transition-all"></button>
+            </div>
+        </div>
+    </div>
+
+    <header class="p-4 md:p-6 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto flex justify-between items-center w-full">
+            <div class="flex items-center">
+                <a href="inicioadmin.html"
+                    class="text-rentau-navy flex items-center hover:opacity-70 transition-opacity">
+                    <i class="fa-solid fa-arrow-left text-xl"></i>
+                    <span class="ml-6 text-xl font-bold tracking-tight">
+                        Consumo de <span class="text-rentau-gold">Electricidad</span>
+                    </span>
+                </a>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden md:block">
+                    <p id="nombre-usuario-header" class="text-rentau-navy font-bold text-sm leading-tight">
+                        Cargando...</p>
+                    <p id="depto-usuario-header" class="text-slate-400 text-[11px] italic">Identificando...</p>
+                </div>
+
+                <div
+                    class="w-10 h-10 rounded-full bg-rentau-navy flex items-center justify-center text-white font-bold text-sm shadow-md border-2 border-white">
+                    <span id="avatar-text">--</span>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto p-6 flex-grow space-y-8">
+
+        <section id="form-container"
+            class="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden">
+            <div class="p-8">
+                <div class="flex items-center gap-3 mb-8">
+                    <div id="form-icon"
+                        class="w-10 h-10 rounded-xl bg-yellow-50 text-rentau-gold flex items-center justify-center">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h2 id="form-title" class="text-lg font-bold text-rentau-navy uppercase tracking-tight">Registrar
+                        Lectura de Medidor</h2>
+                </div>
+
+                <form id="elec-form" class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div>
+                        <label
+                            class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 block">Habitación
+                            / Inquilino</label>
+                        <select id="inquilino" class="form-input" required>
+                            <option value="" disabled selected>Seleccionar...</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 block">Lectura
+                            Anterior (kWh)</label>
+                        <input type="number" id="lectura-anterior" class="form-input bg-slate-50" readonly value="0">
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 block">Lectura
+                            Actual (kWh)</label>
+                        <input type="number" id="lectura-actual" class="form-input border-rentau-gold"
+                            placeholder="00000" required>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 block">Consumo
+                            del Periodo</label>
+                        <div class="bg-slate-900 text-white p-3 rounded-xl flex justify-between items-center">
+                            <input type="text" id="consumo-total"
+                                class="bg-transparent font-bold text-lg w-full outline-none border-none" readonly
+                                value="0">
+                            <span class="text-[10px] font-bold text-rentau-gold uppercase">kWh</span>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 block">Mes de
+                            Consumo</label>
+                        <input type="month" id="periodo" class="form-input" required>
+                    </div>
+
+                    <div class="md:col-span-2 flex gap-3 items-end">
+                        <button type="reset"
+                            class="flex-1 py-3 text-slate-400 font-bold uppercase text-[10px] tracking-widest hover:text-red-500">Limpiar</button>
+                        <button type="submit" id="btn-submit"
+                            class="flex-[2] py-3 bg-rentau-navy text-white rounded-xl font-bold uppercase text-[10px] tracking-widest hover:opacity-90 shadow-md transition-all">Guardar
+                            Lectura</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="space-y-4">
+            <h2 class="text-xl font-bold text-rentau-navy">Historial de Consumos</h2>
+            <div class="bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b">
+                        <tr>
+                            <th class="p-6">Periodo</th>
+                            <th class="p-6">Habitación</th>
+                            <th class="p-6">L. Anterior</th>
+                            <th class="p-6">L. Actual</th>
+                            <th class="p-6">Total kWh</th>
+                            <th class="p-6 text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-50">
+                        <tr class="hover:bg-slate-50 transition-colors" data-periodo="2026-03">
+                            <td class="p-6 text-xs font-bold text-rentau-navy">Marzo 2026</td>
+                            <td class="p-6 text-xs text-slate-600">HAB 008</td>
+                            <td class="p-6 text-xs text-slate-400">12300</td>
+                            <td class="p-6 text-xs text-slate-400">12450</td>
+                            <td class="p-6"><span
+                                    class="bg-yellow-50 text-rentau-gold text-[11px] font-bold px-3 py-1 rounded-lg">150
+                                    kWh</span></td>
+                            <td class="p-6 flex justify-center gap-2">
+                                <button onclick="editReading(this)"
+                                    class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-all"><i
+                                        class="fa-solid fa-pen text-[10px]"></i></button>
+                                <button onclick="triggerModal('delete')"
+                                    class="w-8 h-8 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all"><i
+                                        class="fa-solid fa-trash text-[10px]"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="p-8 text-center text-slate-400 text-[10px] tracking-widest uppercase font-medium">
+        © 2026 RENTAU S.A. - Control de Suministros
+    </footer>
+    <script src="../js/session-handler.js"></script>
+
+    <script src="../js/asig-electricidad.js"> </script>
+</body>
+
+</html>

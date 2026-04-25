@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasarela de Pago - RENTAU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .bg-rentau-navy {
+            background-color: #002D5B;
+        }
+
+        .text-rentau-navy {
+            color: #002D5B;
+        }
+
+        .bg-rentau-gold {
+            background-color: #FFB800;
+        }
+
+        .text-rentau-gold {
+            color: #FFB800;
+        }
+
+        .pay-input {
+            width: 100%;
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1rem 1.25rem;
+            font-size: 0.875rem;
+            color: #1a202c;
+            transition: all 0.2s;
+        }
+
+        .pay-input:focus {
+            outline: none;
+            border-color: #FFB800;
+            box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.1);
+        }
+
+        .pay-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            display: block;
+            margin-left: 0.5rem;
+        }
+
+        .card-type-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            background-color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .card-type-btn.active {
+            background-color: #fffbeb;
+            border-color: #FFB800;
+            color: #002D5B;
+        }
+
+        .soft-shadow {
+            box-shadow: 0 10px 25px rgba(0, 45, 91, 0.04);
+        }
+
+        .visual-card {
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 0.15em;
+        }
+
+        .discount-badge {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <header class="p-4 md:p-6 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto flex justify-between items-center w-full">
+            <div class="flex items-center gap-4">
+                <button onclick="window.location.href='inicioinquilino.html'"
+                    class="text-rentau-navy hover:text-rentau-gold transition-colors">
+                    <i class="fa-solid fa-arrow-left text-xl"></i>
+                </button>
+                <h1 class="text-xl md:text-2xl font-bold text-rentau-navy tracking-tight">
+                    Finalizar <span class="text-rentau-gold">Pago</span>
+                </h1>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden md:block">
+                    <p id="nombre-usuario-header" class="text-rentau-navy font-bold text-sm leading-tight">Cargando...
+                    </p>
+                    <p id="depto-usuario-header" class="text-slate-400 text-[11px] italic">Identificando...</p>
+                </div>
+
+                <div
+                    class="w-10 h-10 rounded-full bg-rentau-navy flex items-center justify-center text-white font-bold text-sm shadow-md border-2 border-white">
+                    <span id="avatar-text">--</span>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+        <div class="lg:col-span-7 bg-white rounded-[2.5rem] p-8 md:p-10 soft-shadow border border-slate-100">
+            <h2 class="text-xl font-bold text-rentau-navy mb-8 flex items-center gap-3">
+                Detalles del Pago
+                <span id="label-descuento"
+                    class="hidden bg-emerald-100 text-emerald-700 text-[10px] px-3 py-1 rounded-full discount-badge uppercase">
+                    <i class="fa-solid fa-star mr-1"></i> Descuento Aplicado
+                </span>
+            </h2>
+
+            <form id="form-pago" class="space-y-6">
+                <div>
+                    <label class="pay-label">Tipo de Tarjeta</label>
+                    <div class="flex gap-4">
+                        <button type="button" class="card-type-btn active" id="btn-credito">
+                            <i class="fa-solid fa-credit-card"></i> CRÉDITO
+                        </button>
+                        <button type="button" class="card-type-btn" id="btn-debito">
+                            <i class="fa-solid fa-building-columns"></i> DÉBITO
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="pay-label" for="input-nombre">Nombre en la tarjeta</label>
+                    <input type="text" id="input-nombre" placeholder="ALEXANDRA SANCHEZ" class="pay-input uppercase"
+                        maxlength="25" oninput="this.value = this.value.toUpperCase().replace(/[^A-Z\s]/g, '')">
+                </div>
+
+                <div>
+                    <label class="pay-label" for="input-numero">Número de tarjeta</label>
+                    <div class="relative">
+                        <input type="text" id="input-numero" placeholder="0000 0000 0000 0000" class="pay-input pr-12"
+                            maxlength="19">
+                        <i class="fa-solid fa-credit-card absolute right-4 top-1/2 -translate-y-1/2 text-slate-300"></i>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="pay-label" for="input-expira">Expiración</label>
+                        <input type="text" id="input-expira" placeholder="MM/AA" class="pay-input" maxlength="5">
+                    </div>
+                    <div>
+                        <label class="pay-label" for="input-cvv">CVV</label>
+                        <input type="password" id="input-cvv" placeholder="***" class="pay-input" maxlength="3">
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 pt-2">
+                    <input type="checkbox" id="acepto-terminos"
+                        class="mt-1 h-4 w-4 rounded border-slate-200 text-rentau-gold focus:ring-rentau-gold">
+                    <label for="acepto-terminos" class="text-[11px] text-slate-500 leading-relaxed">
+                        Acepto los <a href="#" class="text-rentau-navy font-bold underline">Términos de Servicio</a> y
+                        autorizo el pago.
+                    </label>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" id="btn-confirmar" disabled
+                        class="w-full bg-slate-200 text-white font-bold py-5 rounded-2xl transition-all shadow-lg text-xs uppercase tracking-widest cursor-not-allowed">
+                        Confirmar Pago <span id="btn-total-text">$2,000.00</span> MXN
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="lg:col-span-5 space-y-8">
+            <div
+                class="bg-rentau-navy rounded-[2rem] p-8 text-white soft-shadow aspect-[1.6/1] flex flex-col justify-between relative overflow-hidden transition-transform hover:scale-[1.02]">
+                <div class="flex justify-between items-start z-10">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 bg-rentau-gold rounded-xl flex items-center justify-center text-rentau-navy text-xl shadow-lg">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <span class="bg-white/10 text-[9px] font-bold px-3 py-1 rounded-full tracking-widest uppercase"
+                            id="card-badge">CRÉDITO</span>
+                    </div>
+                    <span class="font-bold text-white/90 text-sm italic">RENTU PAY</span>
+                </div>
+
+                <div class="text-xl md:text-2xl visual-card text-center py-4" id="card-number-display">
+                    •••• •••• •••• ••••
+                </div>
+
+                <div class="flex justify-between items-end z-10">
+                    <div>
+                        <div class="text-[8px] font-bold uppercase text-white/40 mb-1">Titular</div>
+                        <div class="text-xs font-bold uppercase tracking-wider" id="card-holder-display">ALEXANDRA
+                            SANCHEZ</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[8px] font-bold uppercase text-white/40 mb-1">Vence</div>
+                        <div class="text-xs font-bold" id="card-exp-display">MM/AA</div>
+                    </div>
+                </div>
+                <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-white/5 rounded-full"></div>
+            </div>
+
+            <div class="bg-white rounded-[2rem] p-8 soft-shadow border border-slate-100">
+                <h3
+                    class="font-bold text-rentau-navy text-xs uppercase tracking-widest mb-6 border-b border-slate-50 pb-4">
+                    Resumen de Cuenta</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-500 font-medium">Renta Habitación 008</span>
+                        <span class="text-rentau-navy font-bold">$2,000.00</span>
+                    </div>
+
+                    <div id="row-descuento"
+                        class="hidden flex justify-between text-sm items-center bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+                        <span class="text-emerald-700 font-bold text-[10px] uppercase tracking-tighter italic">
+                            Beneficio 5 Meses (10%)
+                        </span>
+                        <span class="text-emerald-700 font-bold">-$200.00</span>
+                    </div>
+
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-500 font-medium">Comisión por servicio</span>
+                        <span class="text-emerald-500 font-bold uppercase text-[10px]">Sin Cargo</span>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-50">
+                        <span class="text-rentau-navy font-bold">Total a pagar</span>
+                        <span class="text-2xl font-black text-rentau-navy tracking-tight">
+                            <span id="final-total-display">$2,000.00</span>
+                            <span class="text-xs font-medium text-slate-400">MXN</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="p-8 text-center text-slate-300 text-[10px] tracking-widest uppercase font-medium mt-auto">
+        &copy; 2026 RENTAU - Gestión Residencial
+    </footer>
+    <script src="js/session-handler.js"></script>
+
+    <script>
+        // Lógica de racha de puntualidad (Ejemplo: Supongamos que el usuario alcanzó 5 meses)
+        const rachaActual = 5; // Cambia esto para probar: 5 activa el descuento
+        const rentaBase = 2000;
+        let totalFinal = rentaBase;
+
+        function aplicarDescuento() {
+            if (rachaActual >= 5) {
+                const descuento = rentaBase * 0.10;
+                totalFinal = rentaBase - descuento;
+
+                // Mostrar elementos de descuento
+                document.getElementById('row-descuento').classList.remove('hidden');
+                document.getElementById('label-descuento').classList.remove('hidden');
+
+                // Actualizar montos en la interfaz
+                const totalStr = `$${totalFinal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
+                document.getElementById('final-total-display').innerText = totalStr;
+                document.getElementById('btn-total-text').innerText = totalStr;
+            }
+        }
+
+        const inputNombre = document.getElementById('input-nombre');
+        const inputNumero = document.getElementById('input-numero');
+        const inputExpira = document.getElementById('input-expira');
+        const checkTerminos = document.getElementById('acepto-terminos');
+        const btnConfirmar = document.getElementById('btn-confirmar');
+
+        const cardHolderDisplay = document.getElementById('card-holder-display');
+        const cardNumberDisplay = document.getElementById('card-number-display');
+        const cardExpDisplay = document.getElementById('card-exp-display');
+
+        inputNombre.addEventListener('input', (e) => {
+            const val = e.target.value.toUpperCase().replace(/[^A-Z\s]/g, '');
+            e.target.value = val;
+            cardHolderDisplay.innerText = val || 'ALEXANDRA SANCHEZ';
+            validar();
+        });
+
+        inputNumero.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formatted = val.match(/.{1,4}/g)?.join(' ') || '';
+            e.target.value = formatted;
+            cardNumberDisplay.innerText = formatted || '•••• •••• •••• ••••';
+            validar();
+        });
+
+        inputExpira.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/[^0-9]/g, '');
+            if (val.length >= 2) val = val.substring(0, 2) + '/' + val.substring(2, 4);
+            e.target.value = val;
+            cardExpDisplay.innerText = val || 'MM/AA';
+            validar();
+        });
+
+        checkTerminos.addEventListener('change', validar);
+
+        function validar() {
+            const listo = inputNombre.value.length > 3 && inputNumero.value.length === 19 && checkTerminos.checked;
+            if (listo) {
+                btnConfirmar.disabled = false;
+                btnConfirmar.className = "w-full bg-rentau-navy text-white font-bold py-5 rounded-2xl transition-all shadow-lg text-xs uppercase tracking-widest hover:bg-rentau-gold hover:text-rentau-navy";
+            } else {
+                btnConfirmar.disabled = true;
+                btnConfirmar.className = "w-full bg-slate-200 text-white font-bold py-5 rounded-2xl transition-all shadow-lg text-xs uppercase tracking-widest cursor-not-allowed";
+            }
+        }
+
+        document.getElementById('btn-credito').onclick = function () {
+            this.classList.add('active'); document.getElementById('btn-debito').classList.remove('active');
+            document.getElementById('card-badge').innerText = 'CRÉDITO';
+        };
+        document.getElementById('btn-debito').onclick = function () {
+            this.classList.add('active'); document.getElementById('btn-credito').classList.remove('active');
+            document.getElementById('card-badge').innerText = 'DÉBITO';
+        };
+
+        // Inicializar descuento al cargar
+        window.onload = aplicarDescuento;
+    </script>
+</body>
+
+</html>
